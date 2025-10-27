@@ -1,0 +1,203 @@
+// MAIN
+async function onload() {
+  window.movieGenres = await getGenresMovies();
+
+  setTimeout(() => {
+    loadPopularMovies();
+  }, 1000);
+}
+
+window.addEventListener("DOMContentLoaded", onload);
+
+// .MAIN
+
+// CONSTRUCTORS
+
+//-- Contructor DOM function for main suggest movie
+async function createSuggestMovie(movie) {
+  if (movie) {
+    // Get movie container
+    const $suggestMovie = document.querySelector("#suggestMovieContainer");
+    const $suggestMovieInfo = $suggestMovie.querySelector(
+      "#suggestMovieInfoWrapper"
+    );
+
+    // Create and insert backdrop image
+    const $movieImage = document.createElement("img");
+    $movieImage.src = "https://image.tmdb.org/t/p/w1920" + movie.backdrop_path;
+    $movieImage.alt = movie.original_title;
+    $suggestMovie.insertBefore($movieImage, $suggestMovieInfo);
+
+    // show Adult Label
+    if (movie.adult) {
+      $suggestMovieInfo
+        .querySelector("h4 #labelAdults")
+        .classList.remove("sm:hidden");
+    }
+
+    // Edit genres labels
+    let stringGenres = window.movieGenres
+      .filter((genre) => movie.genre_ids.includes(genre.id))
+      .map((genre) => genre.name)
+      .join(", ");
+
+    stringGenres = `${movie.vote_average.toFixed(
+      1
+    )} - ${movie.release_date.slice(0, 4)} - ${stringGenres}`;
+
+    $suggestMovieInfo.querySelector("h4 #labelGenres").textContent =
+      stringGenres;
+
+    // Edit title
+    $suggestMovieInfo.querySelector("h3").textContent = movie.title;
+
+    // Edit description
+    $suggestMovieInfo.querySelector("p").textContent = movie.overview;
+
+    removeSkeleton($suggestMovie);
+  }
+}
+
+//-- Contructor DOM function for any Basic Scroll Movie Component
+async function createBasicScrollMovies(movies, idContainer) {
+  if (movies && movies.length > 0) {
+    console.log(movies);
+
+    // Get movies and template container
+    const $basicScrollMoviesContainer = document.querySelector(
+      `#${idContainer} .basicScrollMoviesScrollContainer`
+    );
+    console.log($basicScrollMoviesContainer);
+    const $basicScrollMovieTemplate =
+      $basicScrollMoviesContainer.firstElementChild.cloneNode(true);
+
+    $basicScrollMoviesContainer.innerHTML = "";
+
+    movies.forEach((movie) => {
+      const $basicScrollMovie = $basicScrollMovieTemplate.cloneNode(true);
+      const $basicScrollMovieInfo = $basicScrollMovie.querySelector(
+        ".basicScrollMoviesInfoWrapper"
+      );
+
+      // Create and insert backdrop image
+      const $image = document.createElement("img");
+      $image.src = "https://image.tmdb.org/t/p/w500" + movie.poster_path;
+      $image.alt = movie.original_title;
+      $basicScrollMovie.insertBefore($image, $basicScrollMovieInfo);
+
+      // show Adult Label
+      if (movie.adult) {
+        $basicScrollMovieInfo
+          .querySelector("h4 .labelAdults")
+          .classList.remove("sm:hidden");
+      }
+
+      // Edit genres labels
+      let stringGenres = window.movieGenres
+        .filter((genre) => movie.genre_ids.includes(genre.id))
+        .map((genre) => genre.name)
+        .join(", ");
+
+      stringGenres = `${movie.release_date.slice(0, 4)} - ${stringGenres}`;
+
+      $basicScrollMovieInfo.querySelector("h4 .labelGenres").textContent =
+        stringGenres;
+
+      // Remove skeleton
+      removeSkeleton($basicScrollMovie);
+
+      // Insert in scroll container
+      $basicScrollMoviesContainer.appendChild($basicScrollMovie);
+    });
+  }
+}
+
+// .CONSTRUCTORS
+
+// LOADERS
+
+//-- Loader for first section: Suggest, Most Viewed and Popular movies
+async function loadPopularMovies() {
+  let { results } = await getPopularMovies();
+  const suggestMovie = results ? results[0] : null;
+  const mostViewedMovies = results ? results.slice(1, 11) : null;
+  const popularMovies = results ? results.slice(11, 20) : null;
+
+  if (suggestMovie) {
+    createSuggestMovie(suggestMovie);
+  }
+  if (mostViewedMovies) {
+    createBasicScrollMovies(mostViewedMovies, "mostViewedMovies");
+  }
+  if (popularMovies) {
+    createBasicScrollMovies(popularMovies, "popularMovies");
+  }
+}
+// .LOADERS
+
+// UTIL FUNCTIONS
+
+//-- Remove the skeleton effectof an element
+function removeSkeleton(parentElement) {
+  const elements = parentElement.querySelectorAll('[data-skeleton="true"]');
+  if (elements && elements.length > 0) {
+    elements.forEach((el) => {
+      el.removeAttribute("data-skeleton");
+    });
+  }
+
+  parentElement.removeAttribute("data-skeleton");
+}
+
+//-- Fetcher function to get data from the api tmdb
+async function getData(url, options) {
+  const { page } = options;
+
+  let stringOptions = "";
+  stringOptions += page ? `&${page}` : "";
+
+  try {
+    const res = await fetch(
+      "https://api.themoviedb.org/3" +
+        url +
+        "?api_key=bf42acf712bba686cfff9820897f4edb&language=es-Co" +
+        stringOptions
+    );
+    const data = await res.json();
+    return {
+      data,
+      message: "",
+      ok: true,
+    };
+  } catch (error) {
+    return {
+      data: null,
+      message: error.message,
+      ok: false,
+    };
+  }
+}
+
+//-- Fetch to get the movie genres
+async function getGenresMovies() {
+  const data = await getData("/genre/movie/list", {
+    page: "1",
+  });
+  if (data.ok) {
+    return data.data.genres;
+  }
+  return null;
+}
+
+//-- Fetch to get the popular movies
+async function getPopularMovies() {
+  const data = await getData("/movie/popular", {
+    page: "1",
+  });
+  if (data.ok) {
+    return data.data;
+  }
+  return null;
+}
+
+// .UTIL FUNCTIONS

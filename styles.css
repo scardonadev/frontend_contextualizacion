@@ -28,11 +28,37 @@ button {
   border-radius: 999rem;
   padding: 0.5em 1em;
   font-size: inherit;
-  font-weight: 600;
+  font-weight: 400;
   color: inherit;
 }
 
+img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* .Reset */
+
+/* Skeleton */
+[data-skeleton="true"] {
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0.4) 40%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.4) 60%);
+  background-size: 300%;
+  background-position-x: 100%;
+  animation: shimmer 2s ease-in-out infinite;
+  border-radius: 0.25rem !important;
+  min-height: 1em;
+}
+
+@keyframes shimmer {
+  to {
+    background-position-x: 0;
+    /* Move across to the left */
+  }
+}
+
+/* .Skeleton */
 
 /* Clases auxiliares*/
 .flex {
@@ -96,6 +122,8 @@ button {
   padding: 1rem;
 }
 
+
+
 #headerMain #headerMainLogo {
   flex: 1 0;
   font-size: 2rem;
@@ -124,6 +152,11 @@ button {
   border: 1px solid rgba(239, 239, 239, 0.3);
   background: transparent;
   width: 100%;
+}
+
+#headerMain #headerMainSearch #headerMainSearchContainer input[type="text"]::placeholder {
+  opacity: 0.3;
+  font-weight: 300;
 }
 
 #headerMain #headerMainSearch #headerMainSearchContainer button[type="submit"] {
@@ -163,6 +196,212 @@ button {
   font-weight: 900;
 }
 
+#suggestMovie {
+  margin-bottom: 2rem;
+}
+
+#suggestMovie #suggestMovieWrapper,
+.basicScrollMovies .basicScrollMoviesWrapper {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  aspect-ratio: 4/5;
+  padding: 0 1rem;
+}
+
+#suggestMovie #suggestMovieContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 1rem !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 1.5rem -0.85rem rgba(0, 0, 0, 0.8);
+  user-select: none;
+  cursor: pointer;
+}
+
+#suggestMovie #suggestMovieContainer[data-skeleton="true"] * {
+  color: transparent;
+}
+
+#suggestMovie #suggestMovieContainer[data-skeleton="true"] p {
+  min-height: 6em;
+}
+
+#suggestMovie #suggestMovieContainer[data-skeleton="true"] #suggestMovieInfoWrapper {
+  background: transparent;
+}
+
+#suggestMovie #suggestMovieContainer img {
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+#suggestMovie #suggestMovieContainer #suggestMovieInfoWrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.5rem;
+  background: linear-gradient(0deg,
+      rgba(0, 0, 0, 1) 20%,
+      rgba(0, 0, 0, 0) 100%);
+}
+
+#suggestMovie #suggestMovieContainer #suggestMovieInfoContainer {
+  width: 100%;
+}
+
+#suggestMovie #suggestMovieContainer #suggestMovieInfoContainer h4 {
+  font-weight: 200;
+  font-size: 10px;
+  flex-wrap: wrap;
+  min-height: 1em;
+}
+
+#suggestMovie #suggestMovieContainer #suggestMovieInfoContainer h4 #labelAdults {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 0.25em;
+  padding: 0 0.25em;
+  margin-right: 0.5em;
+}
+
+#suggestMovie #suggestMovieContainer #suggestMovieInfoContainer h4 svg {
+  width: 1em;
+  height: auto;
+  margin-right: 0.25em;
+  color: orange;
+}
+
+#suggestMovie #suggestMovieContainer #suggestMovieInfoContainer h3 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+#suggestMovie #suggestMovieContainer #suggestMovieInfoContainer p {
+
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-size: 12px;
+}
+
+.basicScrollMovies {
+  margin-bottom: 2rem;
+}
+
+.basicScrollMovies .basicScrollMoviesWrapper {
+  aspect-ratio: 0;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+.basicScrollMovies .basicScrollMoviesTitle {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.basicScrollMovies .basicScrollMoviesScrollWrapper {
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.basicScrollMovies .basicScrollMoviesScrollContainer {
+  width: fit-content;
+  max-width: fit-content;
+  white-space: nowrap;
+  min-width: 100%;
+  padding-bottom: 0.5rem;
+}
+
+::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(239, 239, 239, 0.1);
+  border-radius: 99rem;
+}
+
+
+::-webkit-scrollbar-thumb {
+  background: rgba(239, 239, 239, 0.5);
+  border-radius: 99rem;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 239, 239, 1);
+}
+
+.basicScrollMovies .basicScrollMoviesContainer {
+  width: calc(33% - 1.5rem);
+  display: inline-block;
+  height: auto;
+  position: relative;
+  border-radius: 0.5rem !important;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  box-shadow: 0 0 1.5rem -0.85rem rgba(0, 0, 0, 0.8);
+  user-select: none;
+  cursor: pointer;
+}
+
+.basicScrollMovies .basicScrollMoviesContainer:not(:first-child) {
+  margin-left: 0.5rem;
+}
+
+.basicScrollMovies .basicScrollMoviesContainer[data-skeleton="true"] .basicScrollMoviesInfoWrapper {
+  background: transparent;
+  color: transparent;
+}
+
+
+.basicScrollMovies .basicScrollMoviesContainer img {
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.basicScrollMovies .basicScrollMoviesContainer .basicScrollMoviesInfoWrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem 0.5rem 0.5rem 0.5rem;
+  font-size: 1.5rem;
+  background: linear-gradient(0deg,
+      rgba(0, 0, 0, 0.85) 10%,
+      rgba(0, 0, 0, 0) 100%);
+  opacity: 0;
+  transition: all 300ms ease-in-out;
+}
+
+.basicScrollMovies .basicScrollMoviesContainer:hover .basicScrollMoviesInfoWrapper {
+  opacity: 1;
+}
+
+.basicScrollMovies .basicScrollMoviesContainer .basicScrollMoviesInfoWrapper h4 {
+  font-weight: 200;
+  font-size: 8px;
+  text-align: center;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.basicScrollMovies .basicScrollMoviesContainer .basicScrollMoviesInfoWrapper h4 .labelAdults {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 0.25em;
+  padding: 0 0.25em;
+  margin-right: 0.25em;
+}
+
 /* .Componentes Globales */
 
 /* Responsive Tablet */
@@ -179,6 +418,40 @@ button {
 
   .md\:flex {
     display: flex;
+  }
+
+  #headerMain {
+    padding: 2rem;
+  }
+
+  #suggestMovie #suggestMovieWrapper {
+    aspect-ratio: 16/9;
+  }
+
+  #suggestMovie #suggestMovieContainer #suggestMovieInfoWrapper {
+    padding: 1rem 1rem 5rem 5rem;
+  }
+
+  #suggestMovie #suggestMovieContainer #suggestMovieInfoContainer {
+    max-width: 50%;
+  }
+
+  #suggestMovie #suggestMovieContainer #suggestMovieInfoContainer p {
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+  }
+
+
+  .basicScrollMovies .basicScrollMoviesContainer {
+    width: calc(16% - 1.5rem);
+  }
+
+  .basicScrollMovies .basicScrollMoviesContainer:not(:first-child) {
+    margin-left: 1rem;
+  }
+
+  .basicScrollMovies .basicScrollMoviesContainer .basicScrollMoviesInfoWrapper h4 {
+    font-size: 10px;
   }
 }
 
