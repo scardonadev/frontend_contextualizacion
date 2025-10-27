@@ -1,7 +1,9 @@
 // MAIN
 async function onload() {
+  // Add movie genres to global var
   window.movieGenres = await getGenresMovies();
 
+  // Load the movies
   setTimeout(() => {
     loadPopularMovies();
   }, 1000);
@@ -119,6 +121,24 @@ async function createBasicScrollMovies(movies, idContainer) {
 //-- Loader for first section: Suggest, Most Viewed and Popular movies
 async function loadPopularMovies() {
   let { results } = await getPopularMovies();
+  const suggestMovie = results ? results[Math.floor(Math.random() * 10)] : null;
+  const mostViewedMovies = results ? results.slice(0, 10) : null;
+  const popularMovies = results ? results.slice(10, 20) : null;
+
+  if (suggestMovie) {
+    createSuggestMovie(suggestMovie);
+  }
+  if (mostViewedMovies) {
+    createBasicScrollMovies(mostViewedMovies, "mostViewedMovies");
+  }
+  if (popularMovies) {
+    createBasicScrollMovies(popularMovies, "popularMovies");
+  }
+}
+
+//-- Loader for second section: Upcoming movies
+async function loadUpcomingMovies() {
+  let { results: upcomingMovies } = await getUpcomingMovies();
   const suggestMovie = results ? results[0] : null;
   const mostViewedMovies = results ? results.slice(1, 11) : null;
   const popularMovies = results ? results.slice(11, 20) : null;
@@ -133,6 +153,7 @@ async function loadPopularMovies() {
     createBasicScrollMovies(popularMovies, "popularMovies");
   }
 }
+
 // .LOADERS
 
 // UTIL FUNCTIONS
@@ -192,6 +213,17 @@ async function getGenresMovies() {
 //-- Fetch to get the popular movies
 async function getPopularMovies() {
   const data = await getData("/movie/popular", {
+    page: "1",
+  });
+  if (data.ok) {
+    return data.data;
+  }
+  return null;
+}
+
+//-- Fetch to get the ucoming movies
+async function getUpcomingMovies() {
+  const data = await getData("/movie/upcoming", {
     page: "1",
   });
   if (data.ok) {
