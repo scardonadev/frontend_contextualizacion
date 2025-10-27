@@ -7,7 +7,9 @@ async function onload() {
   setTimeout(() => {
     loadPopularMovies();
     loadUpcomingMovies();
-  }, 1000);
+    loadByGenreMovie(["Animación"], "animatedMovies");
+    loadByGenreMovie(["Bélica"], "belicMovies");
+  }, 2000);
 }
 
 window.addEventListener("DOMContentLoaded", onload);
@@ -64,13 +66,10 @@ async function createSuggestMovie(movie) {
 //-- Contructor DOM function for any Basic Scroll Movie Component
 async function createBasicScrollMovies(movies, idContainer) {
   if (movies && movies.length > 0) {
-    console.log(movies);
-
     // Get movies and template container
     const $basicScrollMoviesContainer = document.querySelector(
       `#${idContainer} .basicScrollMoviesScrollContainer`
     );
-    console.log($basicScrollMoviesContainer);
     const $basicScrollMovieTemplate =
       $basicScrollMoviesContainer.firstElementChild.cloneNode(true);
 
@@ -140,10 +139,33 @@ async function loadPopularMovies() {
 //-- Loader for second section: Upcoming movies
 async function loadUpcomingMovies() {
   let { results } = await getUpcomingMovies();
-  const upcomingMovies = results ? results.slice(0, 10) : null;
+  const upcomingMovies = results ? results.slice(0, results.length) : null;
 
   if (upcomingMovies) {
     createBasicScrollMovies(upcomingMovies, "upcomingMovies");
+  }
+}
+
+//-- Loader for second section: Upcoming movies
+async function loadByGenreMovie(genres, containerId) {
+  //genres = string[]
+  //search genre in window.movieGenres and return its ids
+
+  const genresIds = genres
+    .map((genre) => {
+      const genreObj = window.movieGenres.find(
+        (g) => g.name.toLowerCase() === genre.toLowerCase()
+      );
+      return genreObj ? genreObj.id : null;
+    })
+    .filter((id) => id !== null)
+    .join(",");
+
+  let { results } = await getByGenreMovies(genresIds);
+  const moviesByGenre = results ? results.slice(0, 10) : null;
+
+  if (moviesByGenre) {
+    createBasicScrollMovies(moviesByGenre, containerId);
   }
 }
 
@@ -259,7 +281,6 @@ async function getUpcomingMovies() {
       const dateB = new Date(b.release_date);
       return dateA - dateB;
     });
-    console.log("upcoming movies:", new Date().toISOString().split("T")[0]);
 
     return {
       ...data.data,
@@ -269,6 +290,20 @@ async function getUpcomingMovies() {
         ),
       },
     };
+  }
+  return null;
+}
+
+//-- Fetch to get the by movie genre
+async function getByGenreMovies(genresId) {
+  let data = await getData("/discover/movie", {
+    page: "1",
+    with_genres: genresId, // Genre ID for Animation
+    sort_by: "popularity.desc",
+  });
+
+  if (data.ok) {
+    return data.data;
   }
   return null;
 }
