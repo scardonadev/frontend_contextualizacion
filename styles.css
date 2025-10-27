@@ -12,3 +12,52 @@ body {
   font-optical-sizing: auto;
   font-weight: 300;
 }
+
+/* Clases auxiliares*/
+.flex {
+  display: flex;
+}
+
+.flex.flex-col {
+  flex-direction: column;
+}
+
+.flex.justify-start {
+  justify-content: start;
+}
+
+.flex.justify-center {
+  justify-content: center;
+}
+
+.flex.justify-between {
+  justify-content: space-between;
+}
+
+.flex.justify-end {
+  justify-content: end;
+}
+
+.flex.align-start {
+  align-items: start;
+}
+
+.flex.align-center {
+  align-items: center;
+}
+
+.flex.align-between {
+  align-items: space-between;
+}
+
+.flex.align-end {
+  align-items: end;
+}
+
+/* .Clases auxiliares*/
+
+
+
+/* Componentes Globales */
+
+/* .Componentes Globales */
