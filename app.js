@@ -6,6 +6,7 @@ async function onload() {
   // Load the movies
   setTimeout(() => {
     loadPopularMovies();
+    loadUpcomingMovies();
   }, 1000);
 }
 
@@ -138,19 +139,11 @@ async function loadPopularMovies() {
 
 //-- Loader for second section: Upcoming movies
 async function loadUpcomingMovies() {
-  let { results: upcomingMovies } = await getUpcomingMovies();
-  const suggestMovie = results ? results[0] : null;
-  const mostViewedMovies = results ? results.slice(1, 11) : null;
-  const popularMovies = results ? results.slice(11, 20) : null;
+  let { results } = await getUpcomingMovies();
+  const upcomingMovies = results ? results.slice(0, 10) : null;
 
-  if (suggestMovie) {
-    createSuggestMovie(suggestMovie);
-  }
-  if (mostViewedMovies) {
-    createBasicScrollMovies(mostViewedMovies, "mostViewedMovies");
-  }
-  if (popularMovies) {
-    createBasicScrollMovies(popularMovies, "popularMovies");
+  if (upcomingMovies) {
+    createBasicScrollMovies(upcomingMovies, "upcomingMovies");
   }
 }
 
@@ -172,10 +165,13 @@ function removeSkeleton(parentElement) {
 
 //-- Fetcher function to get data from the api tmdb
 async function getData(url, options) {
-  const { page } = options;
+  const entriesOptions = Object.entries(options);
 
   let stringOptions = "";
-  stringOptions += page ? `&${page}` : "";
+  if (entriesOptions.length > 0) {
+    stringOptions =
+      "&" + entriesOptions.map(([key, value]) => `${key}=${value}`).join("&");
+  }
 
   try {
     const res = await fetch(
@@ -214,20 +210,65 @@ async function getGenresMovies() {
 async function getPopularMovies() {
   const data = await getData("/movie/popular", {
     page: "1",
+    include_adult: "true",
   });
-  if (data.ok) {
-    return data.data;
+
+  const { results: dataUpcoming } = await getUpcomingMovies();
+  if (data.ok && dataUpcoming) {
+    const { results: dataPopular } = data.data;
+
+    return {
+      ...data.data,
+      ...{
+        results: dataPopular.filter(
+          (pop) => !dataUpcoming.some((upc) => upc.id === pop.id)
+        ),
+      },
+    };
   }
   return null;
 }
 
 //-- Fetch to get the ucoming movies
 async function getUpcomingMovies() {
-  const data = await getData("/movie/upcoming", {
-    page: "1",
+  let data = await getData("/movie/upcoming", {
+    page: "2",
   });
+
   if (data.ok) {
-    return data.data;
+    dataSecond = await getData("/movie/upcoming", {
+      page: "3",
+    });
+    if (dataSecond.ok) {
+      data.data.results = data.data.results.concat(dataSecond.data.results);
+      dataThird = await getData("/movie/upcoming", {
+        page: "4",
+      });
+      if (dataThird.ok) {
+        data.data.results = data.data.results.concat(dataThird.data.results);
+      }
+    }
+  }
+
+  if (data.ok) {
+    const { results: dataUpcoming } = data.data;
+
+    //sort by date ascending
+    dataUpcoming.sort((a, b) => {
+      const dateA = new Date(a.release_date);
+      const dateB = new Date(b.release_date);
+      return dateA - dateB;
+    });
+    console.log("upcoming movies:", new Date().toISOString().split("T")[0]);
+
+    return {
+      ...data.data,
+      ...{
+        results: dataUpcoming.filter(
+          (upc) => new Date(upc.release_date) >= new Date()
+        ),
+      },
+    };
   }
   return null;
 }
