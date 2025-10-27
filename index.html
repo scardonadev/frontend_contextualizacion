@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,37 @@
     <title>Contextualización - Sebastian Cardona Pérez</title>
   </head>
   <body>
+    <header id="headerMain" class="flex justify-between">
+      <div id="headerMainLogo" class="flex items-center">
+        <span id="headerMainLogoDot">.</span>Movi<span id="headerMainLogoRotate"
+          >e</span
+        >
+      </div>
+      <form id="headerMainSearch" class="flex justify-center items-center">
+        <div id="headerMainSearchContainer" class="sm:hidden md:flex">
+          <input type="text" name="text" id="text" />
+          <button type="submit" name="search" id="search">
+            <i data-lucide="clapperboard"></i>
+          </button>
+        </div>
+      </form>
+      <div id="headerMainProfile" class="flex justify-end items-center">
+        <h4 class="sm:hidden md:block">Perfil</h4>
+        <div
+          id="headerMainProfileAvatar"
+          class="flex justify-center items-center"
+        >
+          SC
+        </div>
+      </div>
+    </header>
+    <!-- Development version -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <!-- Production version -->
+    <!-- <script src="https://unpkg.com/lucide@latest"></script> -->
+    <script>
+      lucide.createIcons();
+    </script>
     <script src="app.js"></script>
   </body>
 </html>
