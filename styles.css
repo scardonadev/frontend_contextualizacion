@@ -120,9 +120,19 @@ img {
 /* Componentes Globales */
 #headerMain {
   padding: 1rem;
+  z-index: 10;
 }
 
+#headerMain.fixed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0) 100%);
 
+}
 
 #headerMain #headerMainLogo {
   flex: 1 0;
@@ -415,6 +425,156 @@ img {
   margin-right: 0.25em;
 }
 
+#posterMovie {
+  position: relative;
+  margin-bottom: 2rem;
+  aspect-ratio: 0;
+  width: 100%;
+  height: auto;
+}
+
+#posterMovie #posterMovieBackground {
+  width: 100%;
+  max-width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+#posterMovie::after {
+  display: block;
+  content: '';
+  width: 100%;
+  height: 90%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(0deg,
+      rgba(17, 17, 17, 1) 10%,
+      rgba(17, 17, 17, 0.85) 45%,
+      rgb(17, 17, 17, 0) 100%);
+
+}
+
+#posterMovie #posterMovieWrapper {
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  aspect-ratio: 2/3;
+  padding: 0;
+}
+
+#posterMovie #posterMovieContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 0rem !important;
+  position: relative;
+  user-select: none;
+}
+
+#posterMovie[data-skeleton="true"] * {
+  color: transparent;
+}
+
+#posterMovie[data-skeleton="true"] p {
+  min-height: 6em;
+}
+
+#posterMovie[data-skeleton="true"] #posterMovieInfoPlay {
+  opacity: 0;
+}
+
+#posterMovie[data-skeleton="true"] #posterMovieInfoWrapper {
+  background: transparent;
+}
+
+#posterMovie #posterMovieContainer #posterMovieInfoPlay {
+  flex-grow: 1;
+}
+
+#posterMovie #posterMovieContainer #posterMovieInfoWrapper {
+  position: absolute;
+  height: 100%;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2rem;
+  font-size: 1.5rem;
+  background: linear-gradient(0deg,
+      rgba(17, 17, 17, 1) 20%,
+      rgba(17, 17, 17, 0.5) 50%,
+      rgb(17, 17, 17, 0) 100%);
+  z-index: 1;
+}
+
+
+#posterMovie #posterMovieContainer #posterMovieInfoPlay div {
+  background: rgba(255, 255, 255, 0.5);
+  width: 15vw;
+  height: 15vw;
+  border-radius: 50%;
+  color: #111;
+  cursor: pointer;
+}
+
+#posterMovie #posterMovieContainer #posterMovieInfoPlay svg {
+
+  width: 7vw;
+  height: 7vw;
+}
+
+#posterMovie #posterMovieContainer img {
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+
+#posterMovie #posterMovieContainer #posterMovieInfoContainer {
+  width: 100%;
+}
+
+#posterMovie #posterMovieContainer #posterMovieInfoContainer h4 {
+  font-weight: 200;
+  font-size: 12px;
+  flex-wrap: wrap;
+  min-height: 1em;
+}
+
+#posterMovie #posterMovieContainer #posterMovieInfoContainer h4 #labelAdults,
+#posterMovie #posterMovieContainer #posterMovieInfoContainer h4 #labelRating {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 0.25em;
+  padding: 0 0.25em;
+  margin-right: 0.5em;
+}
+
+#posterMovie #posterMovieContainer #posterMovieInfoContainer h4 svg {
+  width: 1em;
+  height: auto;
+  margin-right: 0.25em;
+  color: orange;
+}
+
+#posterMovie #posterMovieContainer #posterMovieInfoContainer h3 {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  font-size: 2rem;
+}
+
+#posterMovie #posterMovieContainer #posterMovieInfoContainer p {
+
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  font-size: 12px;
+}
+
 /* .Componentes Globales */
 
 /* Responsive Tablet */
@@ -471,6 +631,49 @@ img {
   .basicScrollMovies .basicScrollMoviesContainer .basicScrollMoviesInfoWrapper h4 {
     font-size: 10px;
   }
+
+  #posterMovie {
+    aspect-ratio: 16/9;
+  }
+
+  #posterMovie #posterMovieContainer #posterMovieInfoWrapper {
+    background: transparent;
+    flex-direction: row-reverse;
+  }
+
+  #posterMovie #posterMovieContainer #posterMovieInfoContainer {
+    max-width: 40%;
+  }
+
+  #posterMovie #posterMovieContainer #posterMovieInfoPlay div {
+    background: rgba(255, 255, 255, 0.5);
+    width: 8vw;
+    height: 8vw;
+    border-radius: 50%;
+    color: #111;
+  }
+
+  #posterMovie #posterMovieContainer #posterMovieInfoPlay svg {
+
+    width: 3.5vw;
+    height: 3.5vw;
+  }
+
+  #posterMovie #posterMovieContainer #posterMovieInfoContainer h4 {
+    margin-bottom: 0.5rem;
+  }
+
+  #posterMovie #posterMovieContainer #posterMovieInfoContainer h3 {
+    margin-bottom: 0.5rem;
+    font-size: 3rem;
+  }
+
+  #posterMovie #posterMovieContainer #posterMovieInfoContainer p {
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+    font-size: 1rem;
+  }
+
 }
 
 /* .Responsive Tablet */

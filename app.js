@@ -2,7 +2,7 @@
 
 //-- Contructor DOM function for main suggest movie
 async function createSuggestMovie(movie) {
-  if (movie) {
+  if (!movie) {
     // Get movie container
     const $suggestMovie = document.querySelector("#suggestMovieContainer");
     const $suggestMovieInfo = $suggestMovie.querySelector(
@@ -103,44 +103,58 @@ async function createBasicScrollMovies(movies, idContainer) {
 async function createPosterMovie(movie) {
   if (movie) {
     // Get movie container
-    const $suggestMovie = document.querySelector("#suggestMovieContainer");
-    const $suggestMovieInfo = $suggestMovie.querySelector(
-      "#suggestMovieInfoWrapper"
+    const $posterMovie = document.querySelector("#posterMovie");
+    const $posterMovieWrapper = $posterMovie.querySelector(
+      "#posterMovieWrapper"
+    );
+    const $posterMovieContainer = $posterMovie.querySelector(
+      "#posterMovieContainer"
+    );
+    const $posterMovieInfo = $posterMovie.querySelector(
+      "#posterMovieInfoWrapper"
     );
 
-    // Create and insert backdrop image
-    const $movieImage = document.createElement("img");
-    $movieImage.src = "https://image.tmdb.org/t/p/w1920" + movie.backdrop_path;
-    $movieImage.alt = movie.original_title;
-    $suggestMovie.insertBefore($movieImage, $suggestMovieInfo);
+    // Create and insert backdrop image for desktop and mobile
+    const $movieImageDesktop = document.createElement("img");
+    $movieImageDesktop.src =
+      "https://image.tmdb.org/t/p/w1920" + movie.backdrop_path;
+    $movieImageDesktop.alt = movie.original_title;
+    const $movieImageMobile = $movieImageDesktop.cloneNode(true);
+    $movieImageDesktop.setAttribute("id", "posterMovieBackground");
+    $movieImageDesktop.classList.add("sm:hidden");
+    $movieImageDesktop.classList.add("md:block");
+    $movieImageMobile.classList.add("sm:block");
+    $movieImageMobile.classList.add("md:hidden");
+    $posterMovie.insertBefore($movieImageDesktop, $posterMovieWrapper);
+    $posterMovieContainer.insertBefore($movieImageMobile, $posterMovieInfo);
 
     // show Adult Label
     if (movie.adult) {
-      $suggestMovieInfo
+      $posterMovieInfo
         .querySelector("h4 #labelAdults")
         .classList.remove("sm:hidden");
     }
 
+    // Edit Rating Label
+    const $labelRating = $posterMovieInfo.querySelector("h4 #labelRating");
+    $labelRating.textContent = movie.vote_average.toFixed(1);
+    $labelRating.classList.remove("sm:hidden");
+
     // Edit genres labels
-    let stringGenres = window.movieGenres
-      .filter((genre) => movie.genre_ids.includes(genre.id))
-      .map((genre) => genre.name)
-      .join(", ");
+    let stringGenres = movie.genres.map((genre) => genre.name).join(", ");
 
-    stringGenres = `${movie.vote_average.toFixed(
-      1
-    )} - ${movie.release_date.slice(0, 4)} - ${stringGenres}`;
+    stringGenres = `${movie.release_date.slice(0, 4)} - ${stringGenres}`;
 
-    $suggestMovieInfo.querySelector("h4 #labelGenres").textContent =
+    $posterMovieInfo.querySelector("h4 #labelGenres").textContent =
       stringGenres;
 
     // Edit title
-    $suggestMovieInfo.querySelector("h3").textContent = movie.title;
+    $posterMovieInfo.querySelector("h3").textContent = movie.title;
 
     // Edit description
-    $suggestMovieInfo.querySelector("p").textContent = movie.overview;
+    $posterMovieInfo.querySelector("p").textContent = movie.overview;
 
-    removeSkeleton($suggestMovie);
+    removeSkeleton($posterMovie);
   }
 }
 
@@ -200,20 +214,16 @@ async function loadByGenreMovie(genres, containerId) {
 }
 
 //-- Loader for Post Movie
-async function loadPosterMovies() {
-  let { results } = await getPosterMovie();
-  const suggestMovie = results ? results[Math.floor(Math.random() * 10)] : null;
-  const mostViewedMovies = results ? results.slice(0, 10) : null;
-  const popularMovies = results ? results.slice(10, 20) : null;
+async function loadPosterMovie(movieId) {
+  if (!movieId) return null;
+  let { data: movie } = await getPosterMovie(movieId);
+  console.log(movie);
 
-  if (suggestMovie) {
-    createPosterMovie(suggestMovie);
-  }
-  if (mostViewedMovies) {
-    createBasicScrollMovies(mostViewedMovies, "mostViewedMovies");
-  }
-  if (popularMovies) {
-    createBasicScrollMovies(popularMovies, "popularMovies");
+  if (movie) {
+    createPosterMovie(movie);
+    const genres = movie.genres.map((genre) => genre.name);
+
+    loadByGenreMovie(genres, "similarMovies");
   }
 }
 
@@ -363,7 +373,7 @@ async function getPosterMovie(movieId) {
   });
 
   if (data.ok) {
-    return data.data;
+    return data;
   }
   return null;
 }

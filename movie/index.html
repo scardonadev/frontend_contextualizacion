@@ -8,7 +8,7 @@
   </head>
   <body>
     <!-- Main Header Component -->
-    <header id="headerMain" class="flex justify-between">
+    <header id="headerMain" class="flex justify-between fixed">
       <a id="headerMainLogo" class="flex items-center" href="/index.html">
         <span id="headerMainLogoDot">.</span>Movi<span id="headerMainLogoRotate"
           >e</span
@@ -40,19 +40,44 @@
     <!-- .Main Header Component -->
     <main>
       <!-- Poster Movie Component -->
-      <section id="suggestMovie" class="flex justify-center">
-        <div id="suggestMovieWrapper">
-          <div id="suggestMovieContainer" data-skeleton="true">
-            <!-- 
-            <img
-              src="https://image.tmdb.org/t/p/w1920 + backdrop_path"
+      <section
+        id="posterMovie"
+        class="flex justify-center"
+        data-skeleton="true"
+      >
+        <!-- <img
+          id="posterMovieBackground"
+          src="https://image.tmdb.org/t/p/w1920/kHOfxq7cMTXyLbj0UmdoGhT540O.jpg"
+          alt="original_title"
+          class="sm:hidden md:block"
+        /> -->
+        <div id="posterMovieWrapper">
+          <div id="posterMovieContainer">
+            <!-- <img
+              src="https://image.tmdb.org/t/p/w1920/kHOfxq7cMTXyLbj0UmdoGhT540O.jpg"
               alt="original_title"
+              class="sm:block md:hidden"
             /> -->
-            <div id="suggestMovieInfoWrapper" class="flex justify-start">
-              <div id="suggestMovieInfoContainer">
+            <div id="posterMovieInfoWrapper" class="flex flex-col">
+              <div
+                id="posterMovieInfoPlay"
+                class="flex justify-center items-center"
+              >
+                <div class="flex justify-center items-center">
+                  <i data-lucide="play"></i>
+                </div>
+              </div>
+              <div
+                id="posterMovieInfoContainer"
+                class="flex flex-col justify-center"
+              >
                 <h4 class="flex">
-                  <span id="labelAdults" class="sm:hidden">+18</span>
-                  <i data-lucide="star"></i>
+                  <span id="labelAdults" class="flex items-center sm:hidden"
+                    >+18</span
+                  >
+                  <span id="labelRating" class="flex items-center">
+                    <i data-lucide="star"></i>
+                  </span>
                   <span id="labelGenres"></span>
                 </h4>
                 <h3 data-skeleton="true"></h3>
@@ -64,421 +89,16 @@
       </section>
       <!-- .Poster Movie Component -->
 
-      <!-- Most Viewed Movies Component -->
-      <section
-        id="mostViewedMovies"
-        class="flex justify-center basicScrollMovies"
-      >
+      <!-- Similar Movies Component -->
+      <section id="similarMovies" class="flex justify-center basicScrollMovies">
         <div
-          id="mostViewedMoviesWrapper"
-          class="flex flex-col basicScrollMoviesWrapper"
-        >
-          <h2 class="basicScrollMoviesTitle">Lo más visto</h2>
-          <div class="basicScrollMoviesScrollWrapper">
-            <div class="basicScrollMoviesScrollContainer">
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <!-- <img
-                  src="https://image.tmdb.org/t/p/w500/ahT4ObS7XKedQkOSpGr1wQ97aKA.jpg"
-                  alt="original_title"
-                /> -->
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- .Most Viewed Movies Component -->
-
-      <!-- Popular Movies Component -->
-      <section id="popularMovies" class="flex justify-center basicScrollMovies">
-        <div
-          id="popularMoviesWrapper"
-          class="flex flex-col basicScrollMoviesWrapper"
-        >
-          <h2 class="basicScrollMoviesTitle">Películas populares</h2>
-          <div class="basicScrollMoviesScrollWrapper">
-            <div class="basicScrollMoviesScrollContainer">
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <!-- <img
-                  src="https://image.tmdb.org/t/p/w500/ahT4ObS7XKedQkOSpGr1wQ97aKA.jpg"
-                  alt="original_title"
-                /> -->
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- .Popular Movies Component -->
-
-      <!-- Upcoming Movies Component -->
-      <section
-        id="upcomingMovies"
-        class="flex justify-center basicScrollMovies featureMovies"
-      >
-        <div
-          id="upcomingMoviesWrapper"
-          class="flex flex-col basicScrollMoviesWrapper"
-        >
-          <h2 class="basicScrollMoviesTitle">Próximos estrenos</h2>
-          <div class="basicScrollMoviesScrollWrapper">
-            <div class="basicScrollMoviesScrollContainer">
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <!-- <img
-                  src="https://image.tmdb.org/t/p/w500/ahT4ObS7XKedQkOSpGr1wQ97aKA.jpg"
-                  alt="original_title"
-                /> -->
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- .Upcoming Movies Component -->
-
-      <!-- Animated Movies Component -->
-      <section
-        id="animatedMovies"
-        class="flex justify-center basicScrollMovies"
-      >
-        <div
-          id="animatedMoviesWrapper"
-          class="flex flex-col basicScrollMoviesWrapper"
-        >
-          <h2 class="basicScrollMoviesTitle">Películas animadas</h2>
-          <div class="basicScrollMoviesScrollWrapper">
-            <div class="basicScrollMoviesScrollContainer">
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <!-- <img
-                  src="https://image.tmdb.org/t/p/w500/ahT4ObS7XKedQkOSpGr1wQ97aKA.jpg"
-                  alt="original_title"
-                /> -->
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
-                <div class="flex justify-center basicScrollMoviesInfoWrapper">
-                  <h4 data-skeleton="true">
-                    <span class="sm:hidden labelAdults">+18</span>
-                    <span class="labelGenres"></span>
-                  </h4>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- .Animated Movies Component -->
-
-      <!-- Belic Movies Component -->
-      <section id="belicMovies" class="flex justify-center basicScrollMovies">
-        <div
-          id="belicMoviesWrapper"
+          id="similarMoviesWrapper"
           class="flex flex-col basicScrollMoviesWrapper"
         >
           <h2 class="basicScrollMoviesTitle">Películas de guerra</h2>
           <div class="basicScrollMoviesScrollWrapper">
             <div class="basicScrollMoviesScrollContainer">
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <!-- <img
                   src="https://image.tmdb.org/t/p/w500/ahT4ObS7XKedQkOSpGr1wQ97aKA.jpg"
                   alt="original_title"
@@ -489,84 +109,84 @@
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
-              <div class="basicScrollMoviesContainer" data-skeleton="true">
+              </a>
+              <a class="basicScrollMoviesContainer" data-skeleton="true">
                 <div class="flex justify-center basicScrollMoviesInfoWrapper">
                   <h4 data-skeleton="true">
                     <span class="sm:hidden labelAdults">+18</span>
                     <span class="labelGenres"></span>
                   </h4>
                 </div>
-              </div>
+              </a>
             </div>
           </div>
         </div>
       </section>
-      <!-- .Belic Movies Component -->
+      <!-- .Similar Movies Component -->
     </main>
     <!-- Development version -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
@@ -582,9 +202,11 @@
         // Add movie genres to global var
         window.movieGenres = await getGenresMovies();
 
+        // Get id by query params
+        const movieId = new URLSearchParams(window.location.search).get("id");
         // Load the movies
         setTimeout(() => {
-          loadPosterMovies();
+          loadPosterMovie(movieId);
         }, 2000);
       }
 
