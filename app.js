@@ -2,7 +2,7 @@
 
 //-- Contructor DOM function for main suggest movie
 async function createSuggestMovie(movie) {
-  if (!movie) {
+  if (movie) {
     // Get movie container
     const $suggestMovie = document.querySelector("#suggestMovieContainer");
     const $suggestMovieInfo = $suggestMovie.querySelector(
