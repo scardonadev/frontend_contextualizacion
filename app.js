@@ -1,21 +1,3 @@
-// MAIN
-async function onload() {
-  // Add movie genres to global var
-  window.movieGenres = await getGenresMovies();
-
-  // Load the movies
-  setTimeout(() => {
-    loadPopularMovies();
-    loadUpcomingMovies();
-    loadByGenreMovie(["Animación"], "animatedMovies");
-    loadByGenreMovie(["Bélica"], "belicMovies");
-  }, 2000);
-}
-
-window.addEventListener("DOMContentLoaded", onload);
-
-// .MAIN
-
 // CONSTRUCTORS
 
 //-- Contructor DOM function for main suggest movie
@@ -105,12 +87,60 @@ async function createBasicScrollMovies(movies, idContainer) {
       $basicScrollMovieInfo.querySelector("h4 .labelGenres").textContent =
         stringGenres;
 
+      // Change link url
+      $basicScrollMovie.href = "/movie/index.html?id=" + movie.id;
+
       // Remove skeleton
       removeSkeleton($basicScrollMovie);
 
       // Insert in scroll container
       $basicScrollMoviesContainer.appendChild($basicScrollMovie);
     });
+  }
+}
+
+//-- Contructor DOM function for main poster movie
+async function createPosterMovie(movie) {
+  if (movie) {
+    // Get movie container
+    const $suggestMovie = document.querySelector("#suggestMovieContainer");
+    const $suggestMovieInfo = $suggestMovie.querySelector(
+      "#suggestMovieInfoWrapper"
+    );
+
+    // Create and insert backdrop image
+    const $movieImage = document.createElement("img");
+    $movieImage.src = "https://image.tmdb.org/t/p/w1920" + movie.backdrop_path;
+    $movieImage.alt = movie.original_title;
+    $suggestMovie.insertBefore($movieImage, $suggestMovieInfo);
+
+    // show Adult Label
+    if (movie.adult) {
+      $suggestMovieInfo
+        .querySelector("h4 #labelAdults")
+        .classList.remove("sm:hidden");
+    }
+
+    // Edit genres labels
+    let stringGenres = window.movieGenres
+      .filter((genre) => movie.genre_ids.includes(genre.id))
+      .map((genre) => genre.name)
+      .join(", ");
+
+    stringGenres = `${movie.vote_average.toFixed(
+      1
+    )} - ${movie.release_date.slice(0, 4)} - ${stringGenres}`;
+
+    $suggestMovieInfo.querySelector("h4 #labelGenres").textContent =
+      stringGenres;
+
+    // Edit title
+    $suggestMovieInfo.querySelector("h3").textContent = movie.title;
+
+    // Edit description
+    $suggestMovieInfo.querySelector("p").textContent = movie.overview;
+
+    removeSkeleton($suggestMovie);
   }
 }
 
@@ -166,6 +196,24 @@ async function loadByGenreMovie(genres, containerId) {
 
   if (moviesByGenre) {
     createBasicScrollMovies(moviesByGenre, containerId);
+  }
+}
+
+//-- Loader for Post Movie
+async function loadPosterMovies() {
+  let { results } = await getPosterMovie();
+  const suggestMovie = results ? results[Math.floor(Math.random() * 10)] : null;
+  const mostViewedMovies = results ? results.slice(0, 10) : null;
+  const popularMovies = results ? results.slice(10, 20) : null;
+
+  if (suggestMovie) {
+    createPosterMovie(suggestMovie);
+  }
+  if (mostViewedMovies) {
+    createBasicScrollMovies(mostViewedMovies, "mostViewedMovies");
+  }
+  if (popularMovies) {
+    createBasicScrollMovies(popularMovies, "popularMovies");
   }
 }
 
@@ -300,6 +348,18 @@ async function getByGenreMovies(genresId) {
     page: "1",
     with_genres: genresId, // Genre ID for Animation
     sort_by: "popularity.desc",
+  });
+
+  if (data.ok) {
+    return data.data;
+  }
+  return null;
+}
+
+//-- Fetch to get movie by Id
+async function getPosterMovie(movieId) {
+  const data = await getData(`/movie/${movieId}`, {
+    page: "1",
   });
 
   if (data.ok) {

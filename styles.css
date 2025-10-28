@@ -128,6 +128,8 @@ img {
   flex: 1 0;
   font-size: 2rem;
   font-weight: 900;
+  text-decoration: none;
+  color: inherit;
 }
 
 #headerMain #headerMainLogo #headerMainLogoDot {
